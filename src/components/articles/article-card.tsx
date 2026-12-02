@@ -16,7 +16,7 @@ export function ArticleCard({ article, tone = 'dark', headingLevel = 'h3' }: { a
           height={750}
           loading="lazy"
           decoding="async"
-          className="aspect-[16/10] w-full object-cover transition-transform duration-[1.4s] ease-luxe group-hover:scale-[1.06]"
+          className="aspect-[16/10] w-full object-cover object-[50%_20%] grayscale transition-transform duration-[1.4s] ease-luxe group-hover:scale-[1.06]"
         />
         <span className="eyebrow absolute left-4 top-4 bg-black px-3 py-2 text-[0.58rem] text-gold">{article.category}</span>
       </div>

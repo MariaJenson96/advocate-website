@@ -100,3 +100,25 @@ suit.thumbnail((1100, 1100), Image.LANCZOS)
 suit.save(OUT / "sekin-shiju-suit.webp", quality=84, method=6)
 
 print("brand images written")
+
+# ---------------------------------------------------------------- advocate character sheet
+# Panels cut from assets-src/brand/advocate-character-sheet.jpg (1199×1312).
+# The panels are small, so each is enlarged 2× with Lanczos + light sharpening.
+from PIL import ImageFilter
+
+sheet = Image.open(SRC / "advocate-character-sheet.jpg").convert("RGB")
+CHAR = OUT / "character"
+CHAR.mkdir(exist_ok=True)
+panels = {
+    "portrait": (0, 0, 440, 840),         # crossed arms, library background
+    "in-court": (6, 940, 326, 1268),       # in court, holding papers
+    "at-desk": (340, 940, 612, 1268),      # writing at desk
+    "reading": (626, 940, 894, 1270),      # reading BNS / CPC / Evidence / Constitution
+    "full-length": (1012, 104, 1188, 578), # 3/4 view in robes
+    "explaining": (881, 684, 1030, 872),   # arguing / explaining expression
+}
+for name, box in panels.items():
+    p = sheet.crop(box)
+    p = p.resize((p.width * 2, p.height * 2), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=1.6, percent=60, threshold=2))
+    p.save(CHAR / f"{name}.webp", quality=86, method=6)
+print("character sheet panels written")

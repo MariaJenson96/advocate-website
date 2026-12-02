@@ -54,7 +54,7 @@ export function Gallery() {
             }
           />
           <Reveal className="max-w-md text-black/60 lg:pb-2">
-            <p>A glimpse of {site.displayName} at work — in chambers, with clients and in the wider legal community.</p>
+            <p>A glimpse of life at {site.firmName} — in chambers, in court and in the wider legal community.</p>
           </Reveal>
         </div>
 

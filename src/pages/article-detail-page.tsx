@@ -95,11 +95,12 @@ export function ArticleDetailPage() {
 
       <article className="bg-black pb-24">
         <div className="container-luxe">
-          <Reveal className="relative -mt-px border-x border-b border-gold/20">
-            <img src={article.image} alt={article.imageAlt} width={1600} height={800} decoding="async" className="aspect-[2/1] w-full object-cover md:aspect-[21/9]" />
+          <Reveal className="relative mx-auto mt-14 max-w-[44rem] md:mt-16">
+            <span aria-hidden="true" className="absolute inset-0 translate-x-3 translate-y-3 border border-gold/50" />
+            <img src={article.image} alt={article.imageAlt} width={640} height={656} decoding="async" className="relative aspect-[16/10] w-full border border-gold/30 object-cover object-[50%_20%] grayscale" />
           </Reveal>
 
-          <div className="mx-auto mt-16 max-w-[44rem] md:mt-20">
+          <div className="mx-auto mt-14 max-w-[44rem] md:mt-16">
             {!article.reviewed && (
               <div role="note" className="mb-12 flex gap-4 border border-gold/50 bg-gold/[0.06] p-5 text-sm text-white/80">
                 <TriangleAlert className="size-5 shrink-0 text-gold" aria-hidden="true" />
